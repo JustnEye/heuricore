@@ -1,0 +1,9 @@
+heuricore
+Copyright 2026 the heuricore contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes third-party open-source software, each under its own
+license (see the respective crate/package for details):
+  - goblin, regex, serde, clap, rayon, sha2, md-5, notify, tracing, walkdir,
+    thiserror, anyhow, serde_yaml, serde_json (Rust crates)

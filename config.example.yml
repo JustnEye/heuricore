@@ -1,0 +1,26 @@
+# Example heuricore engine configuration.
+#   heuricore scan <target> --rules rules --config config.example.yml
+#
+# `weights` need not sum to 1 — the engine normalizes by the sum over the
+# analyzers that actually run, so the aggregate score always lands in [0, 1].
+# Paste a tuned `[weights]` block from the Python research tooling
+# (`python -m heuricore_research tune ...`) here, translated to YAML.
+weights:
+  entropy: 0.12
+  pe_structure: 0.18
+  signatures: 0.30
+  behavior: 0.12
+  evasion: 0.12
+  overlay: 0.10
+  ioc: 0.06
+
+# Score cutoffs. malicious must be >= suspicious. These are the "strict" values.
+thresholds:
+  suspicious: 0.25
+  malicious: 0.55
+
+# SHA-256 allowlist: known-good files that should never be flagged, regardless of
+# how many heuristics they trip (installers, packers, DRM). A hit short-circuits
+# the whole pipeline to `clean`.
+allowlist:
+  - e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  # empty file (example)

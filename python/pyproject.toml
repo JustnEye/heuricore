@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heuricore-research"
+version = "0.1.0"
+description = "Offline analysis, weight tuning, and rule authoring for the heuricore engine."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+# Core tooling is pure standard library — no required dependencies.
+dependencies = []
+
+[project.optional-dependencies]
+# Optional accelerators for larger datasets; the pure-Python paths work without them.
+ml = ["numpy>=1.24", "scikit-learn>=1.3", "pandas>=2.0"]
+test = ["pytest>=7"]
+
+[project.scripts]
+heuricore-research = "heuricore_research.cli:main"
+
+[tool.setuptools]
+packages = ["heuricore_research"]

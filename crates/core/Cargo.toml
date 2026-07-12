@@ -1,0 +1,31 @@
+[package]
+name = "heuricore-core"
+description = "Heuristic malware-analysis engine: pluggable static analyzers with a weighted, explainable aggregator."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "heuricore_core"
+path = "src/lib.rs"
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml.workspace = true
+regex.workspace = true
+sha2.workspace = true
+md-5.workspace = true
+goblin.workspace = true
+walkdir.workspace = true
+rayon.workspace = true
+tracing.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+serde.workspace = true
+serde_json.workspace = true

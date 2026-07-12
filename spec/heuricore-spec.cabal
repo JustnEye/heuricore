@@ -1,0 +1,44 @@
+cabal-version:      2.4
+name:               heuricore-spec
+version:            0.1.0
+synopsis:           Executable specification & property tests for the heuricore engine.
+description:
+  Formal, executable reference semantics for heuricore's two pieces of pure
+  "logic": verdict aggregation and the signature condition DSL. QuickCheck proves
+  the invariants over all inputs; a conformance check pins the semantics to the
+  shared vectors in @conformance.json@, which the Rust engine is also tested
+  against. This is the "logic verification" layer — Haskell constrains what the
+  Rust engine is allowed to do.
+license:            Apache-2.0
+license-file:       ../LICENSE
+author:             heuricore contributors
+build-type:         Simple
+
+library
+  hs-source-dirs:   src
+  exposed-modules:  Heuricore.Verdict
+                    Heuricore.Condition
+  build-depends:    base >=4.14 && <5
+  default-language: Haskell2010
+  ghc-options:      -Wall
+
+test-suite spec
+  type:             exitcode-stdio-1.0
+  hs-source-dirs:   test
+  main-is:          Spec.hs
+  build-depends:    base >=4.14 && <5
+                  , heuricore-spec
+                  , QuickCheck
+                  , aeson
+  default-language: Haskell2010
+  ghc-options:      -Wall
+
+executable gen-vectors
+  hs-source-dirs:   app
+  main-is:          GenVectors.hs
+  build-depends:    base >=4.14 && <5
+                  , heuricore-spec
+                  , aeson
+                  , bytestring
+  default-language: Haskell2010
+  ghc-options:      -Wall

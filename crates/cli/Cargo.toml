@@ -1,0 +1,19 @@
+[package]
+name = "heuricore-cli"
+description = "Command-line scanner for the heuricore engine."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "heuricore"
+path = "src/main.rs"
+
+[dependencies]
+heuricore-core = { path = "../core" }
+anyhow.workspace = true
+clap.workspace = true
+serde_json.workspace = true

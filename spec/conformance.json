@@ -1,0 +1,133 @@
+{
+  "_comment": "Cross-language conformance vectors for heuricore's core logic. The Rust engine (crates/core/tests/conformance.rs) and the Haskell specification (spec/) must both agree with these. Regenerate/extend with the Haskell `gen-vectors` tool once GHC is available; the current set is hand-derived and covers the aggregation and condition-DSL invariants.",
+  "aggregation": [
+    {
+      "name": "empty_is_clean",
+      "scores": [],
+      "escalation": "clean",
+      "thresholds": { "suspicious": 0.4, "malicious": 0.7 },
+      "expected_score": 0.0,
+      "expected_verdict": "clean"
+    },
+    {
+      "name": "weighted_normalization_below_suspicious",
+      "scores": [[1.0, 0.2], [0.5, 0.3], [0.0, 0.5]],
+      "escalation": "clean",
+      "thresholds": { "suspicious": 0.4, "malicious": 0.7 },
+      "expected_score": 0.35,
+      "expected_verdict": "clean"
+    },
+    {
+      "name": "same_score_strict_is_suspicious",
+      "scores": [[1.0, 0.2], [0.5, 0.3], [0.0, 0.5]],
+      "escalation": "clean",
+      "thresholds": { "suspicious": 0.25, "malicious": 0.55 },
+      "expected_score": 0.35,
+      "expected_verdict": "suspicious"
+    },
+    {
+      "name": "malicious_by_score",
+      "scores": [[0.9, 0.5], [0.9, 0.5]],
+      "escalation": "clean",
+      "thresholds": { "suspicious": 0.4, "malicious": 0.7 },
+      "expected_score": 0.9,
+      "expected_verdict": "malicious"
+    },
+    {
+      "name": "escalation_overrides_low_score",
+      "scores": [[0.8, 0.3], [0.0, 0.7]],
+      "escalation": "malicious",
+      "thresholds": { "suspicious": 0.4, "malicious": 0.7 },
+      "expected_score": 0.24,
+      "expected_verdict": "malicious"
+    },
+    {
+      "name": "escalation_never_lowers",
+      "scores": [[1.0, 1.0]],
+      "escalation": "suspicious",
+      "thresholds": { "suspicious": 0.4, "malicious": 0.7 },
+      "expected_score": 1.0,
+      "expected_verdict": "malicious"
+    },
+    {
+      "name": "zero_weights_are_safe",
+      "scores": [[0.9, 0.0]],
+      "escalation": "clean",
+      "thresholds": { "suspicious": 0.4, "malicious": 0.7 },
+      "expected_score": 0.0,
+      "expected_verdict": "clean"
+    }
+  ],
+  "condition": [
+    {
+      "name": "n_of_them_true",
+      "condition": "2 of them",
+      "ids": ["s1", "s2", "s3"],
+      "matched": ["s1", "s2"],
+      "expected": true
+    },
+    {
+      "name": "n_of_them_false",
+      "condition": "2 of them",
+      "ids": ["s1", "s2", "s3"],
+      "matched": ["s1"],
+      "expected": false
+    },
+    {
+      "name": "all_of_prefix_true",
+      "condition": "all of ($api*)",
+      "ids": ["api1", "api2", "s1"],
+      "matched": ["api1", "api2"],
+      "expected": true
+    },
+    {
+      "name": "all_of_prefix_false",
+      "condition": "all of ($api*)",
+      "ids": ["api1", "api2", "s1"],
+      "matched": ["api1"],
+      "expected": false
+    },
+    {
+      "name": "composite_or_left",
+      "condition": "(2 of ($s*)) or (all of ($api*) and 1 of ($s*))",
+      "ids": ["s1", "s2", "api1", "api2"],
+      "matched": ["s1", "s2"],
+      "expected": true
+    },
+    {
+      "name": "composite_or_right",
+      "condition": "(2 of ($s*)) or (all of ($api*) and 1 of ($s*))",
+      "ids": ["s1", "s2", "api1", "api2"],
+      "matched": ["api1", "api2", "s1"],
+      "expected": true
+    },
+    {
+      "name": "composite_neither",
+      "condition": "(2 of ($s*)) or (all of ($api*) and 1 of ($s*))",
+      "ids": ["s1", "s2", "api1", "api2"],
+      "matched": ["api1", "s1"],
+      "expected": false
+    },
+    {
+      "name": "any_of_empty_false",
+      "condition": "any of them",
+      "ids": ["s1", "s2"],
+      "matched": [],
+      "expected": false
+    },
+    {
+      "name": "bare_var_and_group_true",
+      "condition": "$b64 and 1 of ($eval, $fromcc, $iex)",
+      "ids": ["b64", "eval", "fromcc", "iex"],
+      "matched": ["b64", "eval"],
+      "expected": true
+    },
+    {
+      "name": "bare_var_missing_false",
+      "condition": "$b64 and 1 of ($eval, $fromcc, $iex)",
+      "ids": ["b64", "eval", "fromcc", "iex"],
+      "matched": ["eval", "fromcc"],
+      "expected": false
+    }
+  ]
+}
